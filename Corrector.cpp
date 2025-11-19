@@ -43,7 +43,7 @@ void	Diccionario(char* szNombre, char szPalabras[][TAMTOKEN], int iEstadisticas[
                     while (palabratemp[i] != '\0' && bandera == 0)
                     {
                         char caracter = palabratemp[i];
-                        if (caracter == '.' || caracter == ';' || caracter == '(' || caracter == ')' || caracter == ' ' || caracter == ',' || caracter == '\n' || caracter == '\r' || caracter == '\t')
+                        if (caracter == '!' || caracter == ';' || caracter == '$' || caracter == '&' || caracter == ' ' || caracter == '"' || caracter == '\n' || caracter == '\r' || caracter == '\t')
                         {
                             if (j > 0)
                             {
@@ -61,7 +61,7 @@ void	Diccionario(char* szNombre, char szPalabras[][TAMTOKEN], int iEstadisticas[
                         {
                             if (caracter >= 'A' && caracter <= 'Z')
                             {
-                                palabraclin[j] = caracter + 32;
+                                palabraclin[j] = islower(caracter);
                             }
                             else
                             {
@@ -219,10 +219,10 @@ void	ClonaPalabras(
         {
             if (strcmp(szPalabrasSugeridas[bb], szPalabrasSugeridas[bb + 1]) > 0)
             {
-                char auxSwap[TAMTOKEN];
-                strcpy(auxSwap, szPalabrasSugeridas[bb]);
+                char auxiliar[TAMTOKEN];
+                strcpy(auxiliar, szPalabrasSugeridas[bb]);
                 strcpy(szPalabrasSugeridas[bb], szPalabrasSugeridas[bb + 1]);
-                strcpy(szPalabrasSugeridas[bb + 1], auxSwap);
+                strcpy(szPalabrasSugeridas[bb + 1], auxiliar);
             }
         }
     }
