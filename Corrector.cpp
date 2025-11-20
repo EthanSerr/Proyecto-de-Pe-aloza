@@ -25,99 +25,90 @@
 ******************************************************************************************************************/
 void	Diccionario(char* szNombre, char szPalabras[][TAMTOKEN], int iEstadisticas[], int& iNumElementos)
 {
-    iNumElementos = 0;
-    FILE* fp;
-    if (fopen_s(&fp, szNombre, "r") == 0)
-    {
-        if (fp != NULL)
-        {
-            char palabratemp[TAMTOKEN];
-            char palabraclin[TAMTOKEN];
-            while (fscanf_s(fp, "%s", palabratemp, 49) == 1)
-            {
-                int i = 0;
-                while (palabratemp[i] != '\0')
-                {
-                    int j = 0;
-                    int bandera = 0;
-                    while (palabratemp[i] != '\0' && bandera == 0)
-                    {
-                        char caracter = palabratemp[i];
-                        if (caracter == '!' || caracter == ';' || caracter == '$' || caracter == '&' || caracter == ' ' || caracter == '"' || caracter == '\n' || caracter == '\r' || caracter == '\t')
-                        {
-                            if (j > 0)
-                            {
-                                bandera = 1;
-                            }
-                            else
-                            {
-                                palabraclin[j] = caracter;
-                                j++;
-                                i++;
-                                bandera = 1;
-                            }
-                        }
-                        else if ((caracter >= 'a' && caracter <= 'z') || (caracter >= 'A' && caracter <= 'Z') || (caracter >= 128 && caracter <= 255))
-                        {
-                            if (caracter >= 'A' && caracter <= 'Z')
-                            {
-                                palabraclin[j] = islower(caracter);
-                            }
-                            else
-                            {
-                                palabraclin[j] = caracter;
-                            }
-                            j++;
-                            i++;
-                        }
-                        else
-                        {
-                            i++;
-                        }
-                    }
-                    palabraclin[j] = '\0';
-                    if (strlen(palabraclin) > 0)
-                    {
-                        int emp = 0;
-                        int fin = iNumElementos - 1;
-                        int med = 0;
-                        int enc = 0;
-                        while (emp <= fin)
-                        {
-                            med = (emp + fin) / 2;
-                            int res = strcmp(palabraclin, szPalabras[med]);
-                            if (res == 0)
-                            {
-                                iEstadisticas[med]++;
-                                enc = 1;
-                                break;
-                            }
-                            else if (res > 0)
-                            {
-                                emp = med + 1;
-                            }
-                            else
-                            {
-                                fin = med - 1;
-                            }
-                        }
-                        if (enc == 0)
-                        {
-                            for (int apoyo = iNumElementos; apoyo > emp; apoyo--)
-                            {
-                                strcpy(szPalabras[apoyo], szPalabras[apoyo - 1]);
-                                iEstadisticas[apoyo] = iEstadisticas[apoyo - 1];
-                            }
-                            strcpy(szPalabras[emp], palabraclin);
-                            iEstadisticas[emp] = 1;
-                            iNumElementos++;
-                        }
-                    }
-                }
-            }
-            fclose(fp);
-        }
-    }
+	iNumElementos = 0;
+	FILE* fp;
+	if (fopen_s(&fp, szNombre, "r") == 0)
+	{
+		char palabratemp[TAMTOKEN];
+		char palabraclin[TAMTOKEN];
+		while (fscanf_s(fp, "%s", palabratemp, TAMTOKEN-1) == 1)
+		{
+			int i = 0;
+			while (palabratemp[i] != '\0')
+			{
+				int j = 0;
+				int bandera = 0;
+
+				while (palabratemp[i] != '\0' && bandera == 0)
+				{
+					char caracter = palabratemp[i];
+					if (caracter == '.' || caracter == ';' || caracter == '(' || caracter == ')' || caracter == ' ' || caracter == ',' || caracter == '\n' || caracter == '\r' || caracter == '\t')
+					{
+						if (j > 0)
+						{
+							bandera = 1;
+						}
+						else
+						{
+							i++;
+						}
+					}
+					else
+					{
+						if (caracter >= 'A' && caracter <= 'Z')
+						{
+							palabraclin[j] = tolower(caracter);
+						}
+						else
+						{
+							palabraclin[j] = caracter;
+						}
+						j++;
+						i++;
+					}
+				}
+
+				palabraclin[j] = '\0';
+				if (strlen(palabraclin) > 0)
+				{
+					int emp = 0;
+					int fin = iNumElementos - 1;
+					int med = 0; 
+					int enc = 0;
+					while (emp <= fin)
+					{
+						med = (emp + fin) / 2;
+						int res = strcmp(palabraclin, szPalabras[med]);
+						if (res == 0) 
+						{ 
+							iEstadisticas[med]++; enc = 1; 
+							break; 
+						}
+						else if (res > 0)
+						{
+							emp = med + 1;
+						}
+						else
+						{
+							fin = med - 1;
+						}
+					}
+					if (enc == 0)
+					{
+						for (int apoyo = iNumElementos; apoyo > emp; apoyo--)
+						{
+							strcpy(szPalabras[apoyo], szPalabras[apoyo - 1]);
+							iEstadisticas[apoyo] = iEstadisticas[apoyo - 1];
+						}
+						strcpy(szPalabras[emp], palabraclin);
+						iEstadisticas[emp] = 1;
+						iNumElementos++;
+					}
+				}
+			}
+		}
+		fclose(fp);
+	}
 }
 
 /*****************************************************************************************************************
