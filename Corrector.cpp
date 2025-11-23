@@ -97,10 +97,10 @@ void	Diccionario(char* szNombre, char szPalabras[][TAMTOKEN], int iEstadisticas[
 					{
 						for (int apoyo = iNumElementos; apoyo > emp; apoyo--)
 						{
-							strcpy(szPalabras[apoyo], szPalabras[apoyo - 1]);
+							strcpy_s(szPalabras[apoyo], szPalabras[apoyo - 1]);
 							iEstadisticas[apoyo] = iEstadisticas[apoyo - 1];
 						}
-						strcpy(szPalabras[emp], palabraclin);
+						strcpy_s(szPalabras[emp], palabraclin);
 						iEstadisticas[emp] = 1;
 						iNumElementos++;
 					}
@@ -135,7 +135,7 @@ void	ListaCandidatas		(
 {
 
 	//Sustituya estas lineas por su c�digo
-	strcpy(szListaFinal[0], szPalabrasSugeridas[ 0] ); //la palabra candidata
+	strcpy_s(szListaFinal[0], szPalabrasSugeridas[ 0] ); //la palabra candidata
 	iPeso[0] = iEstadisticas[0];			// el peso de la palabra candidata
 	
 	iNumLista = 1;							//Una sola palabra candidata
@@ -155,9 +155,10 @@ void	ClonaPalabras(
     iNumSugeridas = 0;
     int largo = strlen(szPalabraLeida);
     char bufferr[TAMTOKEN];
-    char abecedario[40] = "abcdefghijklmnñopqrstuvwxyzáéíóú";
-    char largoabecedario = strlen(abecedario);
+    char abecedario[40] = "abcdefghijklmn\xf1opqrstuvwxyz\xe1\xe9\xed\xf3\xfa";
+    int largoabecedario = strlen(abecedario);
     int a = 0;
+	strcpy_s(szPalabrasSugeridas[iNumSugeridas++], szPalabraLeida);
     for (a; a < largo; a++)
     {
         int e = 0;
@@ -169,26 +170,26 @@ void	ClonaPalabras(
             }
         }
         bufferr[e] = '\0';
-        strcpy(szPalabrasSugeridas[iNumSugeridas++],bufferr);
+		if (strlen(bufferr) > 0)
+		{
+			strcpy_s(szPalabrasSugeridas[iNumSugeridas++], bufferr);
+		}
     }
     for (int i = 0; i < (largo - 1); i++)
     {
-        strcpy(bufferr, szPalabraLeida);
+        strcpy_s(bufferr, szPalabraLeida);
         char recipiente = bufferr[i];
         bufferr[i] = bufferr[i + 1];
         bufferr[i + 1] = recipiente;
-        strcpy(szPalabrasSugeridas[iNumSugeridas++],bufferr);
+        strcpy_s(szPalabrasSugeridas[iNumSugeridas++],bufferr);
     }
     for (int i = 0; i < largo; i++)
     {
         for (int o = 0; o < largoabecedario; o++)
         {
-            strcpy(bufferr, szPalabraLeida);
+            strcpy_s(bufferr, szPalabraLeida);
             bufferr[i] = abecedario[o];
-            if (strcmp(bufferr, szPalabraLeida) != 0)
-            {
-                strcpy(szPalabrasSugeridas[iNumSugeridas++],bufferr);
-            }
+            strcpy_s(szPalabrasSugeridas[iNumSugeridas++],bufferr);
         }
     }
     for (int i = 0; i <= largo; i++)
@@ -201,7 +202,7 @@ void	ClonaPalabras(
             bufferr[u++] = abecedario[o];
             while (aa < largo) bufferr[u++] = szPalabraLeida[aa++];
             bufferr[u] = '\0';
-            strcpy(szPalabrasSugeridas[iNumSugeridas++], bufferr);
+            strcpy_s(szPalabrasSugeridas[iNumSugeridas++], bufferr);
         }
     }
     for (int i = 0; i < iNumSugeridas - 1; i++)
@@ -211,9 +212,9 @@ void	ClonaPalabras(
             if (strcmp(szPalabrasSugeridas[bb], szPalabrasSugeridas[bb + 1]) > 0)
             {
                 char auxiliar[TAMTOKEN];
-                strcpy(auxiliar, szPalabrasSugeridas[bb]);
-                strcpy(szPalabrasSugeridas[bb], szPalabrasSugeridas[bb + 1]);
-                strcpy(szPalabrasSugeridas[bb + 1], auxiliar);
+                strcpy_s(auxiliar, szPalabrasSugeridas[bb]);
+                strcpy_s(szPalabrasSugeridas[bb], szPalabrasSugeridas[bb + 1]);
+                strcpy_s(szPalabrasSugeridas[bb + 1], auxiliar);
             }
         }
     }
