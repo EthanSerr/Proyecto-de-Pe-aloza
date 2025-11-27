@@ -134,6 +134,11 @@ void	ListaCandidatas		(
 	int &	iNumLista)							//Numero de elementos en la szListaFinal
 {
 	iNumElementos = 0;
+	int i = 0;
+	for (i; i < iNumSugeridas; i++)
+	{
+
+	}
 }
 
 /*****************************************************************************************************************
