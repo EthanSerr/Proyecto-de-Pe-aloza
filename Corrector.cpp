@@ -95,7 +95,8 @@ void	Diccionario(char* szNombre, char szPalabras[][TAMTOKEN], int iEstadisticas[
 					}
 					if (enc == 0)
 					{
-						for (int apoyo = iNumElementos; apoyo > emp; apoyo--)
+						int apoyo;
+						for (apoyo = iNumElementos; apoyo > emp; apoyo--)
 						{
 							strcpy_s(szPalabras[apoyo], szPalabras[apoyo - 1]);
 							iEstadisticas[apoyo] = iEstadisticas[apoyo - 1];
@@ -133,11 +134,60 @@ void	ListaCandidatas		(
 	int		iPeso[],							//Peso de las palabras en la lista final
 	int &	iNumLista)							//Numero de elementos en la szListaFinal
 {
-	iNumElementos = 0;
+	iNumLista = 0;
 	int i = 0;
 	for (i; i < iNumSugeridas; i++)
 	{
+		if ((i == 0) || (strcmp(szPalabrasSugeridas[i], szPalabrasSugeridas[i - 1]) != 0))
+		{
+			int emp2 = 0;
+			int fin2 = iNumElementos - 1;
+			int enc2 = -1;
 
+			while (emp2 <= fin2)
+			{
+				int med2 = (emp2 + fin2) / 2;
+				int resultado = strcmp(szPalabrasSugeridas[i], szPalabras[med2]);
+				if (resultado == 0)
+				{
+					enc2 = med2;
+					break;
+				}
+				else if (resultado > 0) 
+				{
+					emp2 = med2 + 1; 
+				}
+				else 
+				{
+					fin2 = med2 - 1;
+				}
+			}
+
+			if (enc2 != -1)
+			{
+				strcpy_s(szListaFinal[iNumLista], szPalabras[enc2]);
+				iPeso[iNumLista] = iEstadisticas[enc2];
+				iNumLista++;
+			}
+		}
+	}
+	int ola = 0;
+	for (ola; ola < iNumLista - 1; ola++)
+	{
+		int adios = 0;
+		for (adios; adios < iNumLista - 1 - ola; adios++)
+		{
+			if (iPeso[adios] < iPeso[adios + 1])
+			{
+				int petemp = iPeso[adios];
+				iPeso[adios] = iPeso[adios + 1];
+				iPeso[adios + 1] = petemp;
+				char temporalll[TAMTOKEN];
+				strcpy_s(temporalll, szListaFinal[adios]);
+				strcpy_s(szListaFinal[adios], szListaFinal[adios + 1]);
+				strcpy_s(szListaFinal[adios + 1], temporalll);
+			}
+		}
 	}
 }
 
@@ -162,11 +212,12 @@ void	ClonaPalabras(
     for (a; a < largo; a++)
     {
         int e = 0;
-        for (int i = 0; i < largo; i++)
+		int m = 0;
+        for (m; m < largo; m++)
         {
-            if (a != i)
+            if (a != m)
             {
-                bufferr[e++] = szPalabraLeida[i];
+                bufferr[e++] = szPalabraLeida[m];
             }
         }
         bufferr[e] = '\0';
@@ -175,39 +226,46 @@ void	ClonaPalabras(
 			strcpy_s(szPalabrasSugeridas[iNumSugeridas++], bufferr);
 		}
     }
-    for (int i = 0; i < (largo - 1); i++)
+	int x = 0;
+    for (x; x < (largo - 1); x++)
     {
         strcpy_s(bufferr, szPalabraLeida);
-        char recipiente = bufferr[i];
-        bufferr[i] = bufferr[i + 1];
-        bufferr[i + 1] = recipiente;
+        char recipiente = bufferr[x];
+        bufferr[x] = bufferr[x + 1];
+        bufferr[x + 1] = recipiente;
         strcpy_s(szPalabrasSugeridas[iNumSugeridas++],bufferr);
     }
-    for (int i = 0; i < largo; i++)
+	int y = 0;
+    for (y; y < largo; y++)
     {
-        for (int o = 0; o < largoabecedario; o++)
+		int o = 0;
+        for (o; o < largoabecedario; o++)
         {
             strcpy_s(bufferr, szPalabraLeida);
-            bufferr[i] = abecedario[o];
+            bufferr[y] = abecedario[o];
             strcpy_s(szPalabrasSugeridas[iNumSugeridas++],bufferr);
         }
     }
-    for (int i = 0; i <= largo; i++)
+	int l = 0;
+    for (l; l <= largo; l++)
     {
-        for (int o= 0; o < largoabecedario; o++)
+		int o = 0;
+        for (o; o < largoabecedario; o++)
         {
             int u = 0;
             int aa = 0;
-            while (aa < i) bufferr[u++] = szPalabraLeida[aa++];
+            while (aa < l) bufferr[u++] = szPalabraLeida[aa++];
             bufferr[u++] = abecedario[o];
             while (aa < largo) bufferr[u++] = szPalabraLeida[aa++];
             bufferr[u] = '\0';
             strcpy_s(szPalabrasSugeridas[iNumSugeridas++], bufferr);
         }
     }
-    for (int i = 0; i < iNumSugeridas - 1; i++)
+	int q = 0;
+    for (q; q < iNumSugeridas - 1; q++)
     {
-        for (int bb = 0; bb < iNumSugeridas - i - 1; bb++)
+		int bb = 0;
+        for (bb; bb < iNumSugeridas - q - 1; bb++)
         {
             if (strcmp(szPalabrasSugeridas[bb], szPalabrasSugeridas[bb + 1]) > 0)
             {
